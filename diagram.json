@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "BMS Internship Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -116.5,
+      "left": 297.4,
+      "attrs": { "value": "850" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 0,
+      "left": 300,
+      "attrs": { "value": "700" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 104.3,
+      "left": 297.4,
+      "attrs": { "value": "950" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot4",
+      "top": 209.9,
+      "left": 297.4,
+      "attrs": { "value": "600" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 252.74,
+      "left": 0.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -176.4,
+      "left": 205.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -91.2,
+      "left": 201.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "pot1:VCC", "red", [] ],
+    [ "esp:GND.1", "pot1:GND", "black", [] ],
+    [ "esp:32", "pot1:SIG", "green", [] ],
+    [ "esp:3V3", "pot2:VCC", "red", [] ],
+    [ "esp:GND.1", "pot2:GND", "black", [] ],
+    [ "esp:33", "pot2:SIG", "green", [] ],
+    [ "esp:3V3", "pot3:VCC", "red", [] ],
+    [ "esp:GND.1", "pot3:GND", "black", [] ],
+    [ "esp:34", "pot3:SIG", "green", [] ],
+    [ "esp:3V3", "pot4:VCC", "red", [] ],
+    [ "esp:GND.1", "pot4:GND", "black", [] ],
+    [ "esp:35", "pot4:SIG", "green", [] ],
+    [ "pot1:SIG", "esp:D32", "green", [ "v21.9", "h-406.2", "v57.6" ] ],
+    [ "pot2:SIG", "esp:D33", "green", [ "v17.9", "h-185.4", "v-134.4", "h-240", "v144" ] ],
+    [ "pot3:SIG", "esp:D34", "green", [ "v23.5", "h-204.6", "v28.8", "h-163.2", "v-172.8" ] ],
+    [ "pot4:SIG", "esp:D35", "green", [ "v125.1", "h-387", "v-336" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h134.55" ] ],
+    [ "oled1:SDA", "esp:D21", "green", [ "v-9.6", "h57.67", "v-192" ] ],
+    [ "oled1:SCL", "esp:D22", "green", [ "v-48", "h77.1", "v-172.8" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-57.6", "h-48", "v-48" ] ],
+    [ "r1:1", "led1:A", "green", [ "h0" ] ],
+    [ "r1:2", "esp:D25", "green", [ "h-364.8", "v-1.2" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v38.4", "h-383.6", "v249.6", "h163.2" ] ]
+  ],
+  "dependencies": {}
+}
